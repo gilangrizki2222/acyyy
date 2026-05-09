@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Heart Market - Special Offer for Acyy</title>
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #f4f4f9; margin: 0; color: #333; }
+        header { background: #ff758c; color: white; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 100; }
+        .container { max-width: 1000px; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 20px; }
+        
+        .card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 15px; }
+        .price { color: #ff758c; font-weight: bold; font-size: 1.2rem; }
+        .status { font-size: 0.8rem; color: #888; text-transform: uppercase; }
+        
+        .btn-buy { width: 100%; background: #ff758c; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .btn-buy:disabled { background: #ccc; }
+
+        /* Modal Checkout */
+        #checkout-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 200; justify-content: center; align-items: center; }
+        .modal-box { background: white; padding: 40px; border-radius: 20px; text-align: center; max-width: 400px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>HeartMarket.id</h1>
+    <p>Premium Memories & Future Commitment</p>
+</header>
+
+<div class="container">
+    <!-- Produk 1 -->
+    <div class="card">
+        <img src="foto1.jpg">
+        <div class="card-content">
+            <div class="status">Memori Terjual</div>
+            <h3>Momen Baikan Setelah Masalah A</h3>
+            <p>Pelajaran berharga bahwa kita lebih kuat dari ego kita sendiri.</p>
+            <div class="price">Tak Ternilai</div>
+            <button class="btn-buy" disabled>Sudah Dimiliki</button>
+        </div>
+    </div>
+
+    <!-- Produk 2 -->
+    <div class="card">
+        <img src="foto2.jpg">
+        <div class="card-content">
+            <div class="status">Edisi Terbatas</div>
+            <h3>Komitmen "Tidak Jadi Asing"</h3>
+            <p>Keputusan terbaik yang kita buat meskipun situasi sedang sulit.</p>
+            <div class="price">Gratis (Dibayar dengan Ketulusan)</div>
+            <button class="btn-buy" disabled>Aktif</button>
+        </div>
+    </div>
+
+    <!-- Produk Final -->
+    <div class="card" style="border: 2px solid #ff758c;">
+        <img src="foto_gilang.jpg">
+        <div class="card-content">
+            <div class="status" style="color: #ff758c;">Tersedia Hanya 1!</div>
+            <h3>Status Baru: Jadi Pacar Gilang</h3>
+            <p>Termasuk system support 24/7, teman ngulik kodingan, dan teman duet gitar setiap subuh.</p>
+            <div class="price">Rp 0 (Cukup Jawab "Iya")</div>
+            <button class="btn-buy" onclick="openCheckout()">Checkout Sekarang!</button>
+        </div>
+    </div>
+</div>
+
+<div id="checkout-modal">
+    <div class="modal-box">
+        <h2>Konfirmasi Pesanan</h2>
+        <p>Apakah kamu yakin ingin melanjutkan hubungan ini ke tingkat yang lebih serius?</p>
+        <button class="btn-buy" onclick="finalAccept()">Ya, Saya Yakin!</button>
+        <button id="cancel-btn" class="btn-buy" style="background: #eee; color: #333;" onmouseover="moveBtn()">Pikir-pikir dulu</button>
+    </div>
+</div>
+
+<script>
+    function openCheckout() {
+        document.getElementById('checkout-modal').style.display = 'flex';
+    }
+
+    function finalAccept() {
+        alert("Pesanan Diterima! Gilang akan segera memproses kebahagiaanmu.");
+        window.location.href = "https://wa.me/6222552011212?text=Checkout+Berhasil!+I+Say+Yes!";
+    }
+
+    function moveBtn() {
+        const btn = document.getElementById('cancel-btn');
+        btn.style.position = 'absolute';
+        btn.style.left = Math.random() * 80 + '%';
+        btn.style.top = Math.random() * 80 + '%';
+    }
+</script>
+
+</body>
+</html>
